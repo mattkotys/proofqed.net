@@ -43,7 +43,7 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; }
 .brand img { display: block; max-width: 100%; height: auto; }
 
 h1, h2, h3, p { margin: 0 0 0.75em; }
-h1, h2, .sample h3 { font-family: Georgia, serif; font-weight: 400; line-height: 1.1; }
+h1, h2 { font-family: Georgia, serif; font-weight: 400; line-height: 1.1; }
 h1 { max-width: 15ch; font-size: clamp(2.75rem, 6.2vw, 5.8rem); letter-spacing: -0.045em; margin-bottom: 0.28em; }
 h1 em { color: var(--accent); }
 h2 { font-size: clamp(1.85rem, 3.2vw, 2.8rem); letter-spacing: -0.025em; margin-bottom: 0.45em; }
@@ -69,19 +69,11 @@ p:last-child, .list:last-child { margin-bottom: 0; }
 }
 .button:hover { background: var(--muted); }
 .button:focus-visible { outline-color: var(--ink); }
-.sample { border: 1px solid var(--rule); border-radius: 0.55rem; background: var(--panel); padding: clamp(1rem, 3vw, 2rem); }
-.sample-grid > .sample { border-top: 3px solid var(--brass); }
-.sample h3 { font-size: clamp(1.45rem, 2.5vw, 1.9rem); }
-.sample-grid { gap: 1rem; margin-top: 1.5rem; }
+.pilot-panel { border: 1px solid var(--rule); border-radius: 0.55rem; background: var(--panel); padding: clamp(1rem, 3vw, 2rem); }
 .steps { margin: 1.5rem 0 0; padding-left: 1.4rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2rem; }
 .steps li::marker { font-weight: 700; color: var(--accent); }
 .list { margin: 0 0 1rem; padding-left: 1.35em; }
 .list li + li { margin-top: 0.45rem; }
-.flow, .outcomes { display: grid; gap: 0.8rem; list-style: none; padding: 0; }
-.flow > li, .outcomes li { position: relative; border: 1px solid var(--rule); border-radius: 0.3rem; background: var(--white); padding: 0.65rem; }
-.flow > li + li::before { content: ""; position: absolute; left: 50%; top: -0.85rem; height: 0.8rem; border-left: 1px solid var(--accent); }
-.outcomes { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0.55rem; }
-.outcomes li { background: var(--panel); }
 .contact { margin-bottom: 2.5rem; padding: clamp(1.25rem, 4vw, 2.75rem); border-radius: 0.55rem; background: var(--ink); color: var(--white); }
 .contact p { color: var(--paper); }
 .contact a:focus-visible { outline-color: var(--brass); }
@@ -91,25 +83,3 @@ p:last-child, .list:last-child { margin-bottom: 0; }
   .split, .steps { grid-template-columns: 1fr; }
 }
 
-.inspection-chart {
-  max-width: 100%;
-  overflow-x: auto;
-  margin-block: 1.5rem;
-}
-
-.inspection-chart svg {
-  display: block;
-  width: 100%;
-  min-width: 32rem;
-  height: auto;
-}
-
-#inspection-chart-text { margin-top: 1rem; }
-#inspection-chart-text summary { cursor: pointer; }
-
-/* Mermaid can render labels as SVG text or embedded HTML. */
-#inspection-chart .node.decision .label,
-#inspection-chart .node.decision .label * {
-  color: var(--paper) !important;
-  fill: var(--paper) !important;
-}
