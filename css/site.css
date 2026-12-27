@@ -84,3 +84,70 @@ p:last-child, .list:last-child { margin-bottom: 0; }
   .split, .steps { grid-template-columns: 1fr; }
 }
 
+
+/* Homepage only: bioluminescence accents complement the existing brand. */
+.home {
+  --signal: #ff0024;
+  --biolume: #bfff00;
+  --violet: #a68cff;
+}
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: end;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.home-hero h1 { margin-bottom: 0; max-width: 13ch; }
+.home-hero .signal { color: var(--signal); }
+.hero-copy { padding-bottom: 0.25rem; }
+.home-offerings .offerings-intro { margin-bottom: 1.75rem; }
+.offer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1rem;
+}
+.offer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: clamp(1.2rem, 2.4vw, 1.75rem);
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 0.55rem;
+}
+.offer .offer-kind {
+  margin: 0 0 0.9rem;
+  color: var(--ink);
+  font: 700 0.73rem/1.4 var(--technical);
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+.offer h3 { font: 400 clamp(1.45rem, 2.3vw, 1.75rem)/1.16 Georgia, serif; }
+.offer .list { font-size: 0.94rem; }
+.offer-note { font-size: 0.95rem; font-weight: 650; }
+.offer-link { margin-top: auto; padding-top: 1rem; }
+.offer-core { background: var(--panel); }
+.offer-visual {
+  color: var(--white);
+  background: radial-gradient(ellipse at 100% 0%, #375346 0%, #173d34 52%, #112f29 100%);
+  border-color: #173d34;
+  border-top: 3px solid var(--violet);
+}
+.offer-visual p, .offer-visual .list { color: var(--paper); }
+.offer-visual .offer-kind, .offer-visual .offer-link { color: var(--biolume); }
+.offer-visual .list li::marker { color: var(--violet); }
+.offer-visual a:focus-visible { outline-color: var(--biolume); }
+.home .contact h2 { max-width: 30ch; }
+.home .contact p { max-width: 65ch; }
+
+@media (max-width: 62rem) {
+  .offer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .offer-visual { grid-column: 1 / -1; }
+}
+@media (max-width: 44rem) {
+  .home-hero, .offer-grid { grid-template-columns: 1fr; }
+  .home-hero { gap: 1.5rem; }
+  .offer-visual { grid-column: auto; }
+}
