@@ -1,7 +1,8 @@
 :root {
   color-scheme: light;
   --paper: #f5f2e9;
-  --ink: #3fb81d;
+  /* --ink: #3fb81d; */
+  --ink: #173d34;
   --muted: #26332f;
   --accent: #173d34;
   --rule: #b4c2b9;
